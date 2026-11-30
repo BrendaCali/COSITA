@@ -777,6 +777,21 @@ h1,h2,h3{font-family:var(--titulo);font-stretch:75%;font-weight:800;line-height:
 .visor-cerrar{position:absolute;right:14px;top:14px;width:48px;height:48px;border-radius:50%;background:#fff;color:#3B2117;font-size:1.2rem}
 body:has(.visor[open]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){ .visor[open]{animation:none} }
+
+.visor-marco{flex:0 1 auto;display:flex;justify-content:center;width:100%;max-width:820px;min-height:0}
+.visor-pista{display:none}
+@media (max-width:599px){
+  .visor{padding:16px 0}
+  .visor .visor-marco{scrollbar-width:none;overflow:auto;overscroll-behavior:contain;max-height:64vh;max-height:64dvh}
+  .visor #visor-nombre{padding:0 14px}
+  .visor img{width:100%;height:auto;flex:0 0 auto;align-self:flex-start}
+  .visor.cerca{cursor:default}
+  .visor.cerca img{width:220%;max-width:none;max-height:none;cursor:zoom-out}
+  .visor.cerca .visor-marco{justify-content:flex-start;touch-action:pan-x pan-y}
+  .visor-pista{display:block;font-size:.85rem;opacity:.8}
+  .visor-pista::after{content:"Toca la foto para acercarla"}
+  .visor.cerca .visor-pista::after{content:"Mueve con el dedo · toca para alejar"}
+}
 </style>
 </head>
 <body>
@@ -843,7 +858,8 @@ body:has(.visor[open]){overflow:hidden}
 
 <dialog class="visor" id="visor" aria-labelledby="visor-nombre">
   <button type="button" class="visor-cerrar" aria-label="Cerrar la foto">✕</button>
-  <img id="visor-foto" alt="">
+  <div class="visor-marco" id="visor-marco"><img id="visor-foto" alt=""></div>
+  <span class="visor-pista" aria-hidden="true"></span>
   <p id="visor-nombre"></p>
   <p id="visor-precio"></p>
 </dialog>
@@ -1245,8 +1261,17 @@ $("#secciones").addEventListener("keydown", e => {
   const t = e.target.closest(".ampliable");
   if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ampliar(t); }
 });
-/* se cierra tocando en cualquier parte */
-visor.addEventListener("click", () => visor.close());
+/* En el celular, tocar la foto la acerca más (se puede mover con el dedo).
+   Tocando fuera de la foto, o la ✕, se cierra. En computadora se cierra tocando en cualquier parte. */
+const celular = matchMedia("(max-width:599px)"), marcoVisor = $("#visor-marco");
+visor.addEventListener("click", e => {
+  if (celular.matches && marcoVisor.contains(e.target)) {
+    const cerca = visor.classList.toggle("cerca");
+    marcoVisor.scrollLeft = cerca ? (marcoVisor.scrollWidth - marcoVisor.clientWidth) / 2 : 0;
+    marcoVisor.scrollTop = cerca ? (marcoVisor.scrollHeight - marcoVisor.clientHeight) / 2 : 0;
+  } else visor.close();
+});
+visor.addEventListener("close", () => visor.classList.remove("cerca"));
 
 /* ---------- WhatsApp ---------- */
 $("#wa-flotante").insertAdjacentHTML("afterbegin", ICONO_WA);
