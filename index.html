@@ -679,6 +679,70 @@ h1,h2,h3{font-family:var(--titulo);font-stretch:75%;font-weight:800;line-height:
   .lluvia svg{animation:none!important;opacity:var(--ver)}
   .navidad *{animation:none!important}
 }
+
+/* ========== CELULAR: DE 2 EN 2 (4 productos por pantalla) ========== */
+@media (max-width:599px){
+  .menu .ancho{width:calc(100% - 16px)}
+  .menu .panel.vitrina{padding-bottom:46px}
+  .menu .panel.vitrina .rejilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px}
+  .menu .panel.vitrina .rejilla>li{grid-column:auto;min-width:0}
+  /* si queda uno solo al final, va al centro */
+  .menu .panel.vitrina .rejilla>li:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 4px);justify-self:center}
+
+  .menu .panel.vitrina .ancho>.rejilla:first-child{margin-top:12px}
+  .menu .panel.vitrina h3{font-size:1.45rem;margin:14px 0 12px;padding-block:5px 8px;padding-right:20px;line-height:1.1}
+  .menu .panel.vitrina .ancho>h3:first-child{margin-top:12px}
+
+  .menu .panel.vitrina .tarjeta .foto{height:122px;min-height:0;aspect-ratio:auto;width:100%;margin:0}
+  .menu .panel.vitrina .media.recorte>img{padding:0}
+  .menu .panel.vitrina .tarjeta .info{padding:5px 1px 0;order:1}
+  .menu .panel.vitrina .tarjeta h4{font-size:1.04rem;line-height:1.05;-webkit-text-stroke-width:0}
+  .menu .panel.vitrina .tarjeta h4::before{display:none}
+  .menu .panel.vitrina .tarjeta .desc{font-size:.72rem;line-height:1.24;margin-top:3px}
+  .menu .panel.vitrina .tarjeta .pie{padding:5px 0 0;margin-top:0;order:3;gap:0}
+  .menu .panel.vitrina .precio{font-size:1.02rem;line-height:1.1;padding:3px 10px 5px;max-width:100%;text-align:center}
+  .menu .panel.vitrina .precio small{font-size:.68rem;line-height:1.2}
+  .menu .panel.vitrina .etiqueta{top:0;left:0;font-size:.62rem;padding:3px 7px}
+
+  /* Lo Nuevo: carteles pequeños */
+  .menu .panel.vitrina.nuevos .rejilla{gap:10px 8px}
+  .menu .panel.vitrina.nuevos h3{padding-inline:12px}
+  .menu .panel.vitrina.nuevos .tarjeta{border-width:3px;border-radius:16px;padding:0 4px 9px}
+  .menu .panel.vitrina.nuevos .tarjeta::before{height:17px;margin-inline:-4px;background-size:51px 17px,51px 17px,51px 17px;background-position:0 0,17px 0,34px 0}
+  .menu .panel.vitrina.nuevos .tarjeta .foto{order:2;height:118px;margin-top:4px}
+  .menu .panel.vitrina.nuevos .tarjeta h4{font-size:1.18rem;-webkit-text-stroke-width:3px}
+  .menu .panel.vitrina.nuevos .tarjeta .desc{font-size:.95rem;line-height:1.05}
+  .menu .panel.vitrina.nuevos .tarjeta .pie{margin-top:auto;padding-top:5px}
+  .menu .panel.vitrina.nuevos .precio{font-size:1.15rem}
+
+  /* Mexicanos: encabezados compactos */
+  .menu .panel .mx-titulo{gap:8px;margin:12px 0}
+  .menu .panel .mx-titulo svg{width:46px}
+  .menu .panel.vitrina .mx-titulo h3{margin:0;font-size:1.18rem;padding:7px 10px 9px}
+  .menu .panel .mx-nachos{margin:22px 0 12px;gap:8px}
+  .menu .panel .mx-nachos i{height:20px;background-size:20px 20px}
+  .menu .panel .mx-nachos p{font-size:1.15rem;padding:5px 10px 7px}
+
+  /* Jugos: las tres columnas de precios en una fila */
+  .menu .panel .jugos{padding:11px 7px 10px;border-radius:18px;margin-bottom:16px}
+  .menu .panel .jugos h4{font-size:1.18rem}
+  .menu .panel .jugos p{font-size:.75rem;line-height:1.3;margin:4px auto 8px}
+  .menu .panel .jugos ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .menu .panel .jugos li{padding:6px 2px;border-radius:12px;align-content:start}
+  .menu .panel .jugos strong{font-size:.76rem}
+  .menu .panel .jugos span{font-size:.88rem}
+  .menu .panel .jugos span+span{font-size:.78rem}
+
+  /* Pay: foto a un lado y precio al otro */
+  .menu .panel .cf-cinta{margin:12px 0}
+  .menu .panel.vitrina .cf-cinta h3{margin:0}
+  .menu .panel .cf-cinta i{height:20px;background-size:20px 20px}
+  .menu .panel .cf-pay{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .menu .panel .cf-pay h4{font-size:1.7rem}
+  .menu .panel .cf-sabores{font-size:1.05rem;line-height:1.15;margin:3px auto 8px}
+  .menu .panel.vitrina .cf-pay .precio{font-size:1.15rem}
+  .menu .panel .cf-pay .precio s{font-size:.9rem;margin-right:5px}
+}
 </style>
 </head>
 <body>
