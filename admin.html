@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel del dueño | Mi Cosita Rica</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--fucsia:#C81A62;--cacao:#3B2117;--crema:#FFF8EC;--verde:#12824A;--gris:#7a665c}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--crema);color:var(--cacao);line-height:1.4;padding-bottom:120px}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #1d6fd1;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 20px;border-radius:14px;font-weight:700;background:var(--fucsia);color:#fff;text-decoration:none}
+.btn.verde{background:var(--verde)}
+.btn.claro{background:#fff;color:var(--cacao);border:2px solid #3b211726}
+.btn.rojo{background:#fff;color:#b3261e;border:2px solid #b3261e55}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text],input[type=password],input[type=tel],input[type=url],textarea,select{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:2px solid #3b211726;background:#fff;font-size:1rem}
+textarea{min-height:92px;resize:vertical}
+label.campo{display:block;margin-top:14px;font-weight:700}
+label.campo>span{display:block;margin-bottom:6px}
+.ayuda{font-size:.9rem;color:var(--gris);margin-top:5px;font-weight:400}
+.aviso{border-radius:12px;padding:12px 14px;background:#FFF0C2;margin-top:12px;font-size:.95rem}
+.aviso.mal{background:#ffe0dd}
+/* entrada */
+.entrada{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#C81A62,#7d0f3d)}
+.caja{width:min(420px,100%);background:#fff;border-radius:24px;padding:28px 22px;box-shadow:0 24px 50px #0005;text-align:center}
+.caja form{text-align:left}
+.caja .btn{width:100%;margin-top:18px}
+.logo{width:92px;height:92px;border-radius:50%;margin-bottom:10px}
+/* barra */
+header{position:sticky;top:0;z-index:20;background:var(--fucsia);color:#fff;box-shadow:0 4px 14px #0003}
+.arriba{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:980px;margin:0 auto;padding:10px 14px}
+.arriba b{font-size:1.1rem}
+.arriba button{border:2px solid #fff8;border-radius:10px;padding:6px 14px;color:#fff;font-weight:700}
+.pestanas{display:grid;grid-template-columns:repeat(4,1fr);max-width:980px;margin:0 auto}
+.pestanas button{color:#ffffffcc;padding:8px 2px 10px;font-weight:700;font-size:.82rem;border-bottom:4px solid transparent;line-height:1.5}
+.pestanas button i{display:block;font-style:normal;font-size:1.35rem}
+.pestanas button[aria-selected=true]{color:#fff;border-bottom-color:#FFD23F;background:#0000001f}
+main{max-width:980px;margin:0 auto;padding:18px 14px}
+h2{font-size:1.45rem;line-height:1.2}
+.nota{color:var(--gris);margin-top:4px}
+/* secciones */
+.secciones{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.secciones button{border-radius:16px;padding:14px 10px;font-weight:800;border:3px solid transparent;text-align:center;min-height:68px}
+.secciones button small{display:block;font-weight:500;color:var(--gris)}
+.secciones button[aria-pressed=true]{border-color:var(--fucsia);box-shadow:0 8px 18px -8px #c81a6288}
+.lista{display:grid;gap:12px;margin-top:16px}
+.grupo{margin-top:8px;font-size:1.1rem}
+.prod{display:grid;grid-template-columns:84px 1fr;gap:12px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 8px 20px -16px #3b2117}
+.mini{width:84px;height:84px;border-radius:14px;display:grid;place-items:center;overflow:hidden;font-size:1.6rem}
+.mini img{width:100%;height:100%;object-fit:contain}
+.prod h3{font-size:1.02rem;line-height:1.25}
+.precio{font-weight:800;color:var(--fucsia)}
+.marca{display:inline-block;font-size:.75rem;font-weight:700;border-radius:99px;padding:1px 9px;background:#FFE7A3;margin-left:6px}
+.prod .acc{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prod .acc .btn{min-height:44px;padding:6px 10px}
+.prod.oculto{opacity:.62;background:#eee7df}
+.ancho{width:100%;margin-top:14px}
+/* tarjetas de formulario */
+.bloque{background:#fff;border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 8px 20px -16px #3b2117}
+.bloque h3{font-size:1.1rem}
+details.bloque summary{cursor:pointer;font-weight:800;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.bloque summary small{font-weight:500;color:var(--gris);white-space:nowrap}
+.fechas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.fechas .par{margin-top:6px}
+.par{display:grid;grid-template-columns:76px 1fr;gap:6px}
+.par select{padding-inline:6px}
+.interruptor{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700;min-height:44px}
+.interruptor input{width:26px;height:26px;accent-color:var(--verde)}
+.fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fila .btn{flex:1 1 140px}
+/* subir foto */
+.subir{display:block;margin-top:8px;border:3px dashed #c81a6266;border-radius:18px;text-align:center;padding:14px;cursor:pointer;background:#fff}
+.subir.encima{border-color:var(--verde);background:#e9f8ef}
+.subir .vista{height:210px;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.subir .vista img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 10px 10px #0003)}
+.subir strong{display:block;margin-top:10px;color:var(--fucsia)}
+.subir input{position:absolute;opacity:0;width:1px;height:1px}
+.subir:focus-within{outline:3px solid #1d6fd1}
+/* ventanas */
+dialog{border:0;border-radius:22px;padding:0;width:min(560px,100% - 16px);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);margin:auto;background:var(--crema);color:var(--cacao)}
+dialog::backdrop{background:#1a0a05b3}
+.cuerpo{padding:18px}
+.pie-ventana{position:sticky;bottom:0;background:var(--crema);padding:12px 18px;border-top:1px solid #3b21171f;display:flex;gap:10px}
+.pie-ventana .btn{flex:1}
+#vista{width:min(430px,100% - 12px)}
+#vista iframe{display:block;width:100%;height:calc(100vh - 112px);height:calc(100dvh - 112px);border:0;background:#fff}
+/* barra de publicar */
+.publicar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#fff;box-shadow:0 -8px 20px #3b211722;padding:10px 14px 14px}
+.publicar div{max-width:980px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.publicar p{flex:1 1 100%;font-weight:700;font-size:.95rem}
+.publicar .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:130px;translate:-50% 0;z-index:60;background:var(--cacao);color:#fff;padding:12px 18px;border-radius:14px;width:max-content;max-width:calc(100% - 24px);text-align:center;font-weight:600}
+@media (min-width:720px){
+  .secciones{grid-template-columns:repeat(3,1fr)}
+  .lista{grid-template-columns:1fr 1fr}
+  .grupo,.lista>.aviso{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<section class="entrada" id="entrada">
+  <div class="caja">
+    <img class="logo" id="logo1" alt="">
+    <h2>Panel del dueño</h2>
+    <p class="nota" id="estado">Cargando tu menú…</p>
+    <form id="form-entrar" hidden>
+      <label class="campo"><span>Nombre de usuario</span><input type="text" id="usuario" autocomplete="username" required></label>
+      <label class="campo"><span>Contraseña</span><input type="password" id="clave" autocomplete="current-password" required></label>
+      <p class="aviso mal" id="error" role="alert" hidden></p>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+    <div id="sin-servidor" hidden>
+      <p class="aviso">Todavía falta activar la contraseña en Vercel. Puedes <b>practicar</b>: los cambios se quedan solo en este equipo y los clientes no los ven.</p>
+      <button class="btn verde" id="practicar" type="button">Entrar a practicar</button>
+    </div>
+  </div>
+</section>
+
+<div id="panel" hidden>
+  <header>
+    <div class="arriba"><b>Mi Cosita Rica · Panel</b><button type="button" id="salir">Salir</button></div>
+    <nav class="pestanas" role="tablist">
+      <button type="button" role="tab" data-vista="menu" aria-selected="true"><i>🍽️</i>Mi menú</button>
+      <button type="button" role="tab" data-vista="fiestas" aria-selected="false"><i>🎉</i>Fiestas</button>
+      <button type="button" role="tab" data-vista="portada" aria-selected="false"><i>🖼️</i>Portada</button>
+      <button type="button" role="tab" data-vista="negocio" aria-selected="false"><i>📍</i>Negocio</button>
+    </nav>
+  </header>
+  <main id="contenido"></main>
+  <div class="publicar"><div>
+    <p id="pendiente" aria-live="polite"></p>
+    <button class="btn claro" type="button" id="ver">👀 Ver mi menú</button>
+    <button class="btn verde" type="button" id="publicar">✅ Publicar</button>
+    <button class="btn rojo" type="button" id="descartar" hidden>Deshacer</button>
+  </div></div>
+</div>
+
+<dialog id="editor" aria-label="Editar"><div class="cuerpo" id="editor-cuerpo"></div>
+  <div class="pie-ventana"><button class="btn claro" type="button" id="cancelar">Cancelar</button><button class="btn verde" type="button" id="listo">Guardar</button></div>
+</dialog>
+<dialog id="vista" aria-label="Vista previa del menú"><iframe id="marco" title="Vista previa"></iframe>
+  <div class="pie-ventana"><button class="btn" type="button" id="cerrar-vista">Volver al panel</button></div>
+</dialog>
+<p class="toast" id="toast" role="status" hidden></p>
+<iframe id="fuente" title="" hidden></iframe>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const limpio = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clonar = o => JSON.parse(JSON.stringify(o));
+const vacio = () => ({ productos:{}, nuevos:[], portada:{}, temas:{}, fiestas:[], elegirTema:"auto", negocio:{} });
+const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const NOMBRES = { navidad:"Navidad", anonuevo:"Año Nuevo", amor:"Día del Amor", carnaval:"Carnaval", padre:"Día del Padre", nino:"Día del Niño", madre:"Día de la Madre", sanjuan:"San Juan", patrias:"Fiestas Patrias", urkupina:"Urkupiña", cochabamba:"Día de Cochabamba", primavera:"Primavera", todossantos:"Todos Santos" };
+
+let MENU, publicado = vacio(), borrador = vacio(), ficha = null, practica = true, vistaActual = "menu", seccion = "manana";
+
+function aviso(t) { const e = $("#toast"); e.textContent = t; e.hidden = false; clearTimeout(aviso.r); aviso.r = setTimeout(() => e.hidden = true, 4500); }
+const completo = c => ({ ...vacio(), ...clonar(c || {}) });
+const hayCambios = () => JSON.stringify(borrador) !== JSON.stringify(publicado);
+function recordar() {
+  try {
+    localStorage.setItem("mcr-borrador", JSON.stringify(borrador));
+    localStorage.setItem("mcr-pendiente", hayCambios() ? "1" : "");
+    return true;
+  } catch (e) { aviso("Hay demasiadas fotos sin publicar. Publica antes de seguir."); return false; }
+}
+function pintarBarra() {
+  const si = hayCambios();
+  $("#pendiente").textContent = si ? "⚠️ Tienes cambios sin publicar" : practica ? "Modo de práctica: nada se publica todavía" : "Todo está publicado";
+  $("#publicar").disabled = !si;
+  $("#descartar").hidden = !si;
+}
+function cambiar() { recordar(); pintar(); }
+
+/* ---------- Entrada ---------- */
+async function api(cuerpo) {
+  const r = await fetch("api/admin", cuerpo ? { method:"POST", headers:{ "content-type":"application/json" }, body:JSON.stringify(cuerpo) } : undefined);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(d.error || "No se pudo conectar. Intenta otra vez."), { estado:r.status });
+  return d;
+}
+function cargarMenu() {
+  return new Promise((si, no) => {
+    const f = $("#fuente");
+    f.onload = () => { const m = f.contentWindow.MENU; if (m) si({ menu:m, cambios:clonar(f.contentWindow.CAMBIOS || {}) }); else no(); };
+    f.src = "./?fuente=1";
+  });
+}
+function abrirPanel(desdeServidor) {
+  publicado = completo(desdeServidor);
+  borrador = clonar(publicado);
+  if (localStorage.getItem("mcr-pendiente")) { try { borrador = completo(JSON.parse(localStorage.getItem("mcr-borrador"))); } catch (e) {} }
+  $("#entrada").hidden = true;
+  $("#panel").hidden = false;
+  recordar(); pintar();
+}
+async function iniciar() {
+  let datos;
+  try { datos = await cargarMenu(); } catch (e) { $("#estado").textContent = "No pude leer el menú. Recarga la página."; return; }
+  MENU = datos.menu;
+  $("#logo1").src = MENU.LOGO_OFICIAL;
+  $("#estado").textContent = "Solo para el dueño";
+  let listo = false;
+  try { listo = (await api()).listo; } catch (e) {}
+  practica = !listo;
+  if (!listo) { $("#sin-servidor").hidden = false; $("#practicar").onclick = () => abrirPanel(datos.cambios); return; }
+  const ficha0 = sessionStorage.getItem("mcr-ficha");
+  if (ficha0) {
+    try { const d = await api({ accion:"leer", ficha:ficha0 }); ficha = ficha0; abrirPanel(d.cambios); return; } catch (e) { sessionStorage.removeItem("mcr-ficha"); }
+  }
+  $("#form-entrar").hidden = false;
+}
+$("#form-entrar").onsubmit = async e => {
+  e.preventDefault();
+  const boton = e.target.querySelector("button");
+  boton.disabled = true; boton.textContent = "Comprobando…"; $("#error").hidden = true;
+  try {
+    const d = await api({ accion:"entrar", usuario:$("#usuario").value.trim(), clave:$("#clave").value });
+    ficha = d.ficha; sessionStorage.setItem("mcr-ficha", ficha); $("#clave").value = "";
+    abrirPanel(d.cambios);
+  } catch (err) { $("#error").textContent = err.message; $("#error").hidden = false; }
+  boton.disabled = false; boton.textContent = "Entrar";
+};
+$("#salir").onclick = () => { sessionStorage.removeItem("mcr-ficha"); location.reload(); };
+
+/* ---------- Productos ---------- */
+const locales = {};   /* fotos recién publicadas, mientras el sitio se actualiza */
+const urlFoto = v => !v ? "" : v.startsWith("mia:") ? MENU.MIS_FOTOS[v.slice(4)] || "" : locales[v] || v;
+function productos(cat) {
+  const base = MENU.PRODUCTOS.filter(p => p.cat === cat).map(p => {
+    const id = p.cat + "|" + p.nombre, m = borrador.productos[id] || {};
+    return { ...p, ...m, foto:m.foto || p.foto, id, nuevo:false };
+  });
+  return base.concat(borrador.nuevos.filter(p => p.cat === cat).map(p => ({ ...p, nuevo:true })));
+}
+function gruposDe(cat) { return [...new Set(MENU.PRODUCTOS.filter(p => p.cat === cat).map(p => p.grupo))].filter(g => !g.startsWith("Jugos")); }
+
+function vistaMenu() {
+  const lista = productos(seccion), cat = MENU.CATEGORIAS.find(c => c.id === seccion);
+  const grupos = [...new Set(lista.map(p => p.grupo))];
+  return `<h2>Elige una sección</h2><p class="nota">Toca <b>Editar</b> para cambiar foto, nombre o precio.</p>
+  <div class="secciones">${MENU.CATEGORIAS.map(c => `<button type="button" data-seccion="${c.id}" aria-pressed="${c.id === seccion}" style="background:${c.fondo}">${limpio(c.nombre)}<small>${productos(c.id).filter(p => !p.oculto).length} productos</small></button>`).join("")}</div>
+  <button type="button" class="btn ancho" data-agregar>➕ Agregar producto en ${limpio(cat.nombre)}</button>
+  <div class="lista">${grupos.map(g => `<h3 class="grupo">${limpio(g)}</h3>` + lista.filter(p => p.grupo === g).map(p => {
+    const foto = urlFoto(p.foto);
+    return `<article class="prod${p.oculto ? " oculto" : ""}">
+      <div class="mini" style="background:${cat.fondo}">${foto ? `<img src="${limpio(foto)}" alt="">` : "📷"}</div>
+      <div><h3>${limpio(p.nombre)}</h3><p class="precio">${limpio(p.precio)}${p.nuevo ? '<span class="marca">Agregado por ti</span>' : ""}${p.oculto ? '<span class="marca">Oculto</span>' : ""}</p></div>
+      <div class="acc"><button type="button" class="btn" data-editar="${limpio(p.id)}">✏️ Editar</button><button type="button" class="btn claro" data-ocultar="${limpio(p.id)}">${p.oculto ? "👁️ Mostrar" : "🙈 Ocultar"}</button></div>
+    </article>`;
+  }).join("")).join("")}</div>`;
+}
+
+/* ---------- Fotos: se reducen en el celular antes de guardar ---------- */
+function preparar(archivo, lado) {
+  return new Promise((si, no) => {
+    if (!/^image\//.test(archivo.type)) return no(new Error("Elige un archivo de imagen (PNG o JPG)."));
+    const url = URL.createObjectURL(archivo), img = new Image();
+    img.onload = () => {
+      const e = Math.min(1, lado / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * e); c.height = Math.round(img.height * e);
+      const x = c.getContext("2d");
+      x.imageSmoothingQuality = "high";
+      x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      const px = x.getImageData(0, 0, c.width, c.height).data;
+      const transparente = [0, c.width - 1, (c.height - 1) * c.width, c.width * c.height - 1].some(i => px[i * 4 + 3] < 200);
+      let datos = c.toDataURL("image/webp", .86);
+      if (!datos.startsWith("data:image/webp")) datos = c.toDataURL(transparente ? "image/png" : "image/jpeg", .86);
+      si({ datos, transparente, ancho:img.width });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error("No pude abrir esa foto. Prueba con PNG o JPG.")); };
+    img.src = url;
+  });
+}
+function campoFoto(actual, fondo, lado, listo, esPlato) {
+  const caja = document.createElement("div");
+  caja.innerHTML = `<label class="subir"><div class="vista" style="background:${fondo}">${actual ? `<img src="${limpio(actual)}" alt="Foto actual">` : "<span>📷 Sin foto</span>"}</div>
+    <strong>📤 Toca aquí para subir una foto</strong><span class="ayuda">${esPlato ? "Mejor un PNG sin fondo y con el plato completo." : "Mejor una foto grande y con buena luz."}</span>
+    <input type="file" accept="image/png,image/jpeg,image/webp"></label><p class="aviso" hidden></p>`;
+  const zona = caja.querySelector(".subir"), nota = caja.querySelector(".aviso");
+  const recibir = async a => {
+    if (!a) return;
+    try {
+      const r = await preparar(a, lado);
+      zona.querySelector(".vista").innerHTML = `<img src="${r.datos}" alt="Foto nueva">`;
+      const avisos = [];
+      if (esPlato && !r.transparente) avisos.push("Esta foto tiene fondo: se verá como un cuadro. Si quieres solo el plato, sube un PNG sin fondo.");
+      if (r.ancho < 600) avisos.push("La foto es pequeña y puede verse borrosa al acercarla.");
+      nota.textContent = avisos.join(" "); nota.hidden = !avisos.length;
+      listo(r.datos);
+    } catch (e) { nota.textContent = e.message; nota.hidden = false; }
+  };
+  zona.querySelector("input").onchange = e => recibir(e.target.files[0]);
+  zona.ondragover = e => { e.preventDefault(); zona.classList.add("encima"); };
+  zona.ondragleave = () => zona.classList.remove("encima");
+  zona.ondrop = e => { e.preventDefault(); zona.classList.remove("encima"); recibir(e.dataTransfer.files[0]); };
+  return caja;
+}
+
+/* ---------- Ventana para editar o agregar ---------- */
+let guardarEditor = null;
+function editar(id) {
+  const cat = MENU.CATEGORIAS.find(c => c.id === seccion);
+  const p = id ? productos(seccion).find(x => x.id === id) : { nuevo:true, cat:seccion, grupo:gruposDe(seccion)[0], nombre:"", descripcion:"", precio:"Bs. " };
+  const grupos = gruposDe(seccion), esJugo = (p.grupo || "").startsWith("Jugos");
+  let foto = null;
+  const c = $("#editor-cuerpo");
+  c.innerHTML = `<h2>${id ? "Editar producto" : "Producto nuevo"}</h2><p class="nota">Sección: ${limpio(cat.nombre)}</p>
+    <div id="hueco-foto"></div>
+    ${p.nuevo && grupos.length > 1 ? `<label class="campo"><span>¿En qué parte va?</span><select id="e-grupo">${grupos.map(g => `<option${g === p.grupo ? " selected" : ""}>${limpio(g)}</option>`).join("")}</select></label>` : ""}
+    <label class="campo"><span>Nombre</span><input type="text" id="e-nombre" maxlength="70" value="${limpio(p.nombre)}"></label>
+    <label class="campo"><span>Descripción</span><textarea id="e-desc" maxlength="400">${limpio(p.descripcion)}</textarea></label>
+    <label class="campo"><span>Precio</span><input type="text" id="e-precio" maxlength="30" value="${limpio(p.precio)}"></label>
+    <label class="campo"><span>Precio anterior (solo si hay oferta)</span><input type="text" id="e-antes" maxlength="30" value="${limpio(p.precioAntes)}"><p class="ayuda">Aparece tachado. Déjalo vacío si no hay oferta.</p></label>
+    <label class="campo"><span>${esJugo ? "Segundo precio" : "Texto extra (opcional)"}</span><input type="text" id="e-extra" maxlength="60" value="${limpio(p.extra)}"></label>
+    <label class="interruptor"><input type="checkbox" id="e-top"${p.masVendido ? " checked" : ""}> Poner la etiqueta “Más vendido”</label>
+    ${id && p.nuevo ? '<button type="button" class="btn rojo ancho" id="e-borrar">🗑️ Eliminar este producto</button>' : ""}
+    ${id && !p.nuevo && borrador.productos[id] ? '<button type="button" class="btn claro ancho" id="e-original">↩️ Volver a como era al inicio</button>' : ""}
+    <p class="aviso mal" id="e-error" role="alert" hidden></p>`;
+  if (!esJugo) c.querySelector("#hueco-foto").append(campoFoto(urlFoto(p.foto), cat.fondo, 1000, d => foto = d, true));
+  const borrar = c.querySelector("#e-borrar");
+  if (borrar) borrar.onclick = () => { if (confirm(`¿Eliminar “${p.nombre}”?`)) { borrador.nuevos = borrador.nuevos.filter(x => x.id !== id); $("#editor").close(); cambiar(); } };
+  const volver = c.querySelector("#e-original");
+  if (volver) volver.onclick = () => { delete borrador.productos[id]; $("#editor").close(); cambiar(); };
+  guardarEditor = () => {
+    const v = s => (c.querySelector(s) || {}).value?.trim() ?? "";
+    const datos = { nombre:v("#e-nombre"), descripcion:v("#e-desc"), precio:v("#e-precio"), precioAntes:v("#e-antes"), extra:v("#e-extra"), masVendido:c.querySelector("#e-top").checked };
+    if (!datos.nombre || !datos.precio || datos.precio === "Bs.") { const e = c.querySelector("#e-error"); e.textContent = "Escribe al menos el nombre y el precio."; e.hidden = false; e.scrollIntoView({ block:"nearest" }); return; }
+    const antes = clonar(borrador);
+    if (p.nuevo) {
+      const nuevo = { ...(id ? borrador.nuevos.find(x => x.id === id) : { id:"n" + Date.now().toString(36), cat:seccion, grupo:p.grupo }), ...datos };
+      if (c.querySelector("#e-grupo")) nuevo.grupo = v("#e-grupo");
+      if (foto) nuevo.foto = foto;
+      if (id) borrador.nuevos = borrador.nuevos.map(x => x.id === id ? nuevo : x); else borrador.nuevos.push(nuevo);
+    } else {
+      const base = MENU.PRODUCTOS.find(x => x.cat + "|" + x.nombre === id), m = { ...borrador.productos[id] };
+      for (const k in datos) { if (datos[k] !== (base[k] ?? (k === "masVendido" ? false : ""))) m[k] = datos[k]; else delete m[k]; }
+      if (foto) m.foto = foto;
+      if (Object.keys(m).length) borrador.productos[id] = m; else delete borrador.productos[id];
+    }
+    if (!recordar()) { borrador = antes; return; }
+    $("#editor").close(); pintar(); aviso("Guardado. Falta tocar “Publicar”.");
+  };
+  $("#editor").showModal();
+  c.scrollTop = 0; $("#editor").scrollTop = 0;
+}
+function ocultar(id) {
+  const p = productos(seccion).find(x => x.id === id);
+  if (p.nuevo) borrador.nuevos.find(x => x.id === id).oculto = !p.oculto;
+  else {
+    const m = { ...borrador.productos[id] };
+    if (p.oculto) delete m.oculto; else m.oculto = true;
+    if (Object.keys(m).length) borrador.productos[id] = m; else delete borrador.productos[id];
+  }
+  cambiar();
+}
+$("#cancelar").onclick = () => $("#editor").close();
+$("#listo").onclick = () => guardarEditor();
+
+/* ---------- Fiestas ---------- */
+const selectores = (id, campo, v) => {
+  const [m, d] = (v || "01-01").split("-");
+  return `<div class="par"><select aria-label="Día" data-f="${id}" data-c="${campo}" data-p="d">${Array.from({length:31}, (_, i) => `<option${i + 1 === +d ? " selected" : ""}>${i + 1}</option>`).join("")}</select>
+  <select aria-label="Mes" data-f="${id}" data-c="${campo}" data-p="m">${MESES.map((n, i) => `<option value="${i + 1}"${i + 1 === +m ? " selected" : ""}>${n}</option>`).join("")}</select></div>`;
+};
+function fiestas() {
+  const propias = borrador.fiestas.map(f => ({ ...f, propia:true }));
+  const delMenu = MENU.TEMAS.map(t => ({ ...t, ...borrador.temas[t.id] }));
+  return propias.concat(delMenu);
+}
+let abierta = null;
+function vistaFiestas() {
+  const modo = borrador.elegirTema || "auto";
+  const nombre = t => t.propia ? t.titulo || "Fecha nueva" : NOMBRES[t.id] || t.titulo;
+  const fecha = v => { const [m, d] = (v || "01-01").split("-"); return +d + " " + MESES[m - 1].slice(0, 3).toLowerCase(); };
+  return `<h2>Fiestas y fechas especiales</h2><p class="nota">La portada y lo que cae cambian con cada fiesta.</p>
+  <div class="bloque"><label class="campo" style="margin-top:0"><span>¿Cómo quieres que cambie?</span><select id="modo">
+    <option value="auto"${modo === "auto" ? " selected" : ""}>🗓️ Solo, según las fechas (recomendado)</option>
+    <option value="normal"${modo === "normal" ? " selected" : ""}>Dejar siempre la portada normal</option>
+    ${fiestas().map(t => `<option value="${limpio(t.id)}"${modo === t.id ? " selected" : ""}>Dejar fija: ${limpio(nombre(t))}</option>`).join("")}
+  </select></label></div>
+  <button type="button" class="btn ancho" data-nueva-fiesta>➕ Agregar una fecha especial</button>
+  ${fiestas().map(t => `<details class="bloque" data-id="${limpio(t.id)}"${abierta === t.id ? " open" : ""}>
+    <summary>${t.apagado ? "⏸️" : "🎉"} ${limpio(nombre(t))}<small>${t.apagado ? "apagada" : t.pascua ? "según el calendario" : fecha(t.desde) + " – " + fecha(t.hasta)}</small></summary>
+    <label class="interruptor"><input type="checkbox" data-f="${limpio(t.id)}" data-c="activa"${t.apagado ? "" : " checked"}> Fiesta activada</label>
+    ${t.pascua ? '<p class="aviso">La fecha del Carnaval cambia cada año y se calcula sola.</p>' : `<div class="fechas"><div class="campo"><b>Empieza</b>${selectores(t.id, "desde", t.desde)}</div><div class="campo"><b>Termina</b>${selectores(t.id, "hasta", t.hasta)}</div></div>`}
+    <label class="campo"><span>Título grande</span><input type="text" maxlength="34" data-f="${limpio(t.id)}" data-c="titulo" value="${limpio(t.titulo)}"></label>
+    <label class="campo"><span>Línea de abajo</span><input type="text" maxlength="60" data-f="${limpio(t.id)}" data-c="subtitulo" value="${limpio(t.subtitulo)}"></label>
+    <label class="campo"><span>Frase</span><input type="text" maxlength="80" data-f="${limpio(t.id)}" data-c="frase" value="${limpio(t.frase)}"></label>
+    ${t.propia ? `<label class="campo"><span>Adornos</span><select data-f="${limpio(t.id)}" data-c="estilo">${MENU.TEMAS.map(m => `<option value="${m.id}"${m.id === t.estilo ? " selected" : ""}>Como ${limpio(NOMBRES[m.id])}</option>`).join("")}</select></label>` : ""}
+    <div class="fila"><button type="button" class="btn claro" data-probar="${limpio(t.id)}">👀 Ver cómo queda</button>${t.propia ? `<button type="button" class="btn rojo" data-quitar="${limpio(t.id)}">🗑️ Eliminar</button>` : ""}</div>
+  </details>`).join("")}`;
+}
+function cambiarFiesta(el) {
+  const id = el.dataset.f, campo = el.dataset.c;
+  let m = borrador.fiestas.find(f => f.id === id);
+  if (!m) m = borrador.temas[id] = { ...borrador.temas[id] };
+  if (campo === "activa") { if (el.checked) delete m.apagado; else m.apagado = true; }
+  else if (campo === "desde" || campo === "hasta") {
+    const p = $$(`select[data-f="${CSS.escape(id)}"][data-c="${campo}"]`);
+    const d = p.find(x => x.dataset.p === "d").value, mes = p.find(x => x.dataset.p === "m").value;
+    const dia = Math.min(+d, new Date(2028, +mes, 0).getDate());
+    m[campo] = String(mes).padStart(2, "0") + "-" + String(dia).padStart(2, "0");
+    const t = fiestas().find(x => x.id === id);
+    m.desde = m.desde || t.desde; m.hasta = m.hasta || t.hasta;
+  } else m[campo] = el.value;
+  abierta = id; cambiar();
+}
+
+/* ---------- Portada y negocio ---------- */
+function vistaPortada() {
+  const p = { ...MENU.NORMAL, ...borrador.portada };
+  return `<h2>Portada</h2><p class="nota">La foto sale siempre. Los textos son para los días sin fiesta.</p>
+  <div class="bloque"><h3>Foto del local</h3><div id="hueco-portada"></div></div>
+  <div class="bloque"><label class="campo" style="margin-top:0"><span>Título</span><input type="text" maxlength="34" data-portada="titulo" value="${limpio(p.titulo)}"></label>
+  <label class="campo"><span>Línea de abajo</span><input type="text" maxlength="60" data-portada="subtitulo" value="${limpio(p.subtitulo)}"></label>
+  <label class="campo"><span>Frase</span><input type="text" maxlength="80" data-portada="frase" value="${limpio(p.frase)}"></label></div>
+  <button type="button" class="btn claro ancho" data-probar="normal">👀 Ver la portada normal</button>`;
+}
+function vistaNegocio() {
+  const n = { ...MENU.NEGOCIO, whatsapp:MENU.WHATSAPP, ...borrador.negocio };
+  const campo = (k, titulo, tipo, ayuda = "") => `<label class="campo"><span>${titulo}</span><input type="${tipo}" maxlength="200" data-negocio="${k}" value="${limpio(n[k])}">${ayuda ? `<p class="ayuda">${ayuda}</p>` : ""}</label>`;
+  return `<h2>Datos del negocio</h2><div class="bloque">
+  ${campo("whatsapp", "WhatsApp para pedidos", "tel", "Con el código del país y sin espacios. Bolivia empieza con 591.")}
+  ${campo("horario", "Horario", "text", "Por ejemplo: Lunes a sábado, 8:00 a 21:00")}
+  ${campo("direccion", "Dirección", "text")}
+  ${campo("facebook", "Facebook (enlace)", "url", "Debe empezar con https://")}
+  ${campo("tiktok", "TikTok (enlace)", "url")}
+  ${campo("instagram", "Instagram (enlace)", "url")}</div>`;
+}
+
+function pintar() {
+  const y = scrollY;
+  $("#contenido").innerHTML = { menu:vistaMenu, fiestas:vistaFiestas, portada:vistaPortada, negocio:vistaNegocio }[vistaActual]();
+  if (vistaActual === "portada") $("#hueco-portada").append(campoFoto(urlFoto(borrador.portada.foto) || MENU.FOTO_LOCAL, "#2a0d08", 1400, d => {
+    const antes = borrador.portada.foto; borrador.portada.foto = d;
+    if (!recordar()) borrador.portada.foto = antes;
+    pintarBarra();
+  }, false));
+  pintarBarra();
+  scrollTo(0, y);
+}
+
+$$(".pestanas button").forEach(b => b.onclick = () => {
+  vistaActual = b.dataset.vista;
+  $$(".pestanas button").forEach(x => x.setAttribute("aria-selected", x === b));
+  pintar(); scrollTo(0, 0);
+});
+$("#contenido").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.seccion) { seccion = d.seccion; pintar(); }
+  else if ("agregar" in d) editar(null);
+  else if (d.editar) editar(d.editar);
+  else if (d.ocultar) ocultar(d.ocultar);
+  else if ("nuevaFiesta" in d) {
+    const id = "f" + Date.now().toString(36);
+    borrador.fiestas.push({ id, titulo:"¡Día especial!", subtitulo:"En Mi Cosita Rica", frase:"Ven a celebrar con algo rico", desde:"01-01", hasta:"01-01", estilo:"anonuevo" });
+    abierta = id; cambiar();
+    $(`details[data-id="${id}"]`).scrollIntoView({ block:"start" });
+  }
+  else if (d.quitar) { if (confirm("¿Eliminar esta fecha especial?")) { borrador.fiestas = borrador.fiestas.filter(f => f.id !== d.quitar); if (borrador.elegirTema === d.quitar) borrador.elegirTema = "auto"; cambiar(); } }
+  else if (d.probar) ver(d.probar);
+});
+$("#contenido").addEventListener("change", e => {
+  const el = e.target;
+  if (el.id === "modo") { borrador.elegirTema = el.value; cambiar(); }
+  else if (el.dataset.f) cambiarFiesta(el);
+});
+$("#contenido").addEventListener("input", e => {
+  const d = e.target.dataset;
+  if (d.portada) borrador.portada[d.portada] = e.target.value;
+  else if (d.negocio) borrador.negocio[d.negocio] = e.target.value.trim();
+  else return;
+  recordar(); pintarBarra();
+});
+
+/* ---------- Vista previa y publicar ---------- */
+function ver(tema) {
+  if (!recordar()) return;
+  $("#marco").src = "./?vista=borrador" + (tema ? "&tema=" + encodeURIComponent(tema) : "");
+  $("#vista").showModal();
+}
+$("#ver").onclick = () => ver();
+$("#cerrar-vista").onclick = () => $("#vista").close();
+$("#vista").addEventListener("close", () => $("#marco").src = "about:blank");
+$("#descartar").onclick = () => { if (confirm("¿Deshacer todos los cambios sin publicar?")) { borrador = clonar(publicado); cambiar(); } };
+$("#publicar").onclick = async () => {
+  if (practica) return aviso("Estás practicando. Para publicar falta activar la contraseña en Vercel.");
+  if (!confirm("¿Publicar los cambios? Los verán todos los clientes.")) return;
+  /* las fotos nuevas viajan aparte */
+  const enviar = clonar(borrador), fotos = [];
+  const sacar = o => { if (o && typeof o.foto === "string" && o.foto.startsWith("data:")) { const id = "f" + Date.now().toString(36) + fotos.length; fotos.push({ id, datos:o.foto }); o.foto = "nueva:" + id; } };
+  Object.values(enviar.productos).forEach(sacar); enviar.nuevos.forEach(sacar); sacar(enviar.portada);
+  if (JSON.stringify(fotos).length > 3500000) return aviso("Son muchas fotos juntas. Quita algunas, publica y luego agrega las demás.");
+  const b = $("#publicar"); b.disabled = true; b.textContent = "Publicando…";
+  try {
+    const d = await api({ accion:"publicar", ficha, cambios:enviar, fotos });
+    localStorage.setItem("mcr-pendiente", "");
+    aviso("¡Publicado! En un par de minutos se ve en tu menú.");
+    fotos.forEach(f => { const tipo = f.datos.slice(11, f.datos.indexOf(";")); locales[`subidas/${f.id}.${tipo === "jpeg" ? "jpg" : tipo}`] = f.datos; });
+    publicado = completo(d.cambios); borrador = clonar(publicado);
+    recordar();
+  } catch (e) {
+    aviso(e.message);
+    if (e.estado === 401) setTimeout(() => $("#salir").click(), 3000);
+  }
+  b.textContent = "✅ Publicar"; pintar();
+};
+
+iniciar();
+</script>
+</body>
+</html>
